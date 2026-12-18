@@ -534,7 +534,7 @@ function face(neg){
 function changes(ev){
  const cls=ev.mood>0?"positive":ev.mood<0?"negative":"neutral";
  const icon=ev.mood===0?"":face(ev.mood<0);
- let html=ev.mood===0?"":'<span class="mood-effect '+cls+'">'+icon+' 主人心情 '+signed(ev.mood)+'</span>';
+ let html=ev.mood===0?"":'<span class="mood-effect '+cls+'">'+icon+' 飼主心情 '+signed(ev.mood)+'</span>';
  if(ev.cost)html+='<span class="negative">金錢 −'+fmt(ev.cost)+'</span>';
  return html;
 }
@@ -615,7 +615,7 @@ function summary(){
  game.phase="summary";
  const p=PETS[game.id], mood=game.history.reduce((n,ev)=>n+ev.mood,0),spent=INITIAL_MONEY-game.money;
  const moodCls=mood<0?"negative":mood>0?"positive":"";
- app.innerHTML=header("週六・今日結算")+mainHTML('<section class="result"><div class="center"><h1>與'+p.name+'的一天</h1><canvas data-art="heart" data-breed="'+game.id+'" class="illustration" width="760" height="270" style="max-height:150px" aria-hidden="true"></canvas></div><div class="totals"><div class="total"><small>今日花費</small><strong>NT$ '+fmt(spent)+'</strong><small>就醫 '+game.vetVisits+' 次・醫療花費 NT$ '+fmt(game.medicalCost)+'</small><small>剩餘金錢 NT$ '+fmt(game.money)+'</small></div><div class="total"><small>主人心情變化</small><strong class="'+moodCls+'">'+(mood===0?"無變動":signed(mood))+'</strong><small>'+INITIAL_MOOD+' → '+game.mood+'</small></div></div><ul class="log">'+game.history.map(ev=>'<li><time>'+ev.time+'</time><div>'+(ev.choice?'<strong>'+esc(ev.choice)+'</strong><br>':'')+esc(ev.text)+'</div><span class="delta">'+(ev.mood?'<span class="'+(ev.mood>0?"positive":"negative")+'">主人心情 '+signed(ev.mood)+'</span>':'')+(ev.cost?'　<span class="negative">− NT$ '+fmt(ev.cost)+'</span>':'')+'</span></li>').join("")+'</ul><div class="closing"><strong>「'+esc(closingSlogan())+'」</strong><p>'+p.tag+'</p><p>遊戲為虛構情境，機率及費用僅為遊戲設定；寵物疑似誤食或持續有異常症狀時，應聯絡獸醫。每隻毛孩的實際需求皆不相同。</p></div></section>')+'<footer class="footer"><button id="choose" class="secondary">選擇其他寵物</button><button id="again" class="next">再玩一次　›</button></footer>';
+ app.innerHTML=header("週六・今日結算")+mainHTML('<section class="result"><div class="center"><h1>與'+p.name+'的一天</h1><canvas data-art="heart" data-breed="'+game.id+'" class="illustration" width="760" height="270" style="max-height:150px" aria-hidden="true"></canvas></div><div class="totals"><div class="total"><small>今日花費</small><strong>NT$ '+fmt(spent)+'</strong><small>就醫 '+game.vetVisits+' 次・醫療花費 NT$ '+fmt(game.medicalCost)+'</small><small>剩餘金錢 NT$ '+fmt(game.money)+'</small></div><div class="total"><small>飼主心情變化</small><strong class="'+moodCls+'">'+(mood===0?"無變動":signed(mood))+'</strong><small>'+INITIAL_MOOD+' → '+game.mood+'</small></div></div><ul class="log">'+game.history.map(ev=>'<li><time>'+ev.time+'</time><div>'+(ev.choice?'<strong>'+esc(ev.choice)+'</strong><br>':'')+esc(ev.text)+'</div><span class="delta">'+(ev.mood?'<span class="'+(ev.mood>0?"positive":"negative")+'">飼主心情 '+signed(ev.mood)+'</span>':'')+(ev.cost?'　<span class="negative">− NT$ '+fmt(ev.cost)+'</span>':'')+'</span></li>').join("")+'</ul><div class="closing"><strong>「'+esc(closingSlogan())+'」</strong><p>'+p.tag+'</p><p>遊戲為虛構情境，機率及費用僅為遊戲設定；寵物疑似誤食或持續有異常症狀時，應聯絡獸醫。每隻毛孩的實際需求皆不相同。</p></div></section>')+'<footer class="footer"><button id="choose" class="secondary">選擇其他寵物</button><button id="again" class="next">再玩一次　›</button></footer>';
  app.querySelector("#choose").onclick=home;app.querySelector("#again").onclick=()=>start(game.id);drawAll();window.scrollTo(0,0);
 }
 document.addEventListener("keydown",ev=>{
